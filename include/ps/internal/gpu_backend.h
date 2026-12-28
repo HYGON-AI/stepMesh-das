@@ -2,6 +2,8 @@
  *  Copyright (C) by StepAI Contributors. 2025.
  */
 
+// Modified by Hygon Information Technology Co., Ltd., 2026.
+
 #ifndef PS_INTERNAL_GPU_BACKEND_H_
 #define PS_INTERNAL_GPU_BACKEND_H_
 

@@ -1,6 +1,10 @@
 # stepMesh-das
 
-面向海光 HCU 的 [StepMesh](https://github.com/stepfun-ai/StepMesh/tree/bd564801bc2c4284cc0b1dbf2b05506625bf12e6) 下游适配版，支持 Attention 与 FFN 分离部署。两端通过 ibverbs 传输显存张量。
+面向海光 HCU 的 StepMesh 下游适配版，支持 Attention 与 FFN 分离部署。两端通过 ibverbs 传输显存张量。
+
+上游项目 [stepfun-ai/StepMesh](https://github.com/stepfun-ai/StepMesh/tree/bd564801bc2c4284cc0b1dbf2b05506625bf12e6) 使用 [Apache-2.0](LICENSE) 许可证。本仓库基于上游 `rocm` 分支的提交 `bd564801bc2c4284cc0b1dbf2b05506625bf12e6`，适配了 ROCm 构建、设备后端和跨节点 RDMA 通信。
+
+Modified by Hygon Information Technology Co., Ltd.
 
 ## 仓库结构
 
@@ -54,6 +58,8 @@ cd stepMesh-das
 | `./build.sh --gpu-targets 'gfx936;gfx938'` | 覆盖默认架构。多个目标用分号分隔，整个列表用引号包裹。 |
 | `./build.sh --cpp-only` | 仅构建 C++ 库和测试程序。此模式仍需 HIP 版 PyTorch。 |
 | `./build.sh --wheel` | 将 Python 扩展和 `fserver` 包打包到 `dist/`，生成可安装的 wheel。 |
+
+使用 DTK 时，构建日志会用通用名称显示 HIP 运行库和平台宏，传给编译器和链接器的参数保持原值。若安装目录无法自动识别，可设置 `STEPMESH_HCU=1` 启用该显示方式。
 
 ## 验证构建
 

@@ -2,6 +2,8 @@
  *  Copyright (C) 2025 by StepAI Contributors
  */
 
+// Modified by Hygon Information Technology Co., Ltd., 2026.
+
 #include "network_utils.h"  // NOLINT
 
 #include <cstdio>

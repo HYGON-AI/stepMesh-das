@@ -17,9 +17,9 @@ if is_worker:
         torch.rand([1, 8192], dtype=torch.float32, device=f'cuda:{gpu}')
     ]
     handler = f.push_pull(
-        push_tensors,
-        [i for i in range(len(push_tensors))],
-        pull_tensors,
+        push_tensors, 
+        [i for i in range(len(push_tensors))], 
+        pull_tensors, 
         [i for i in range(len(pull_tensors))]
     )
     f.wait(handler)

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """Check per-payload HDP traces from one pair of 'tensors' runs at PS_VERBOSE=3."""
 import argparse
 from pathlib import Path

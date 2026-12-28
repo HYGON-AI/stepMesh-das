@@ -66,7 +66,7 @@ function(pslite_protobuf_generate_cpp_py output_dir srcs_var hdrs_var python_var
     list(APPEND ${srcs_var} "${o_fil_path}/${fil_we}.pb.cc")
     list(APPEND ${hdrs_var} "${o_fil_path}/${fil_we}.pb.h")
     list(APPEND ${python_var} "${o_fil_path}/${fil_we}_pb2.py")
-
+	
     add_custom_command(
       OUTPUT "${o_fil_path}/${fil_we}.pb.cc"
              "${o_fil_path}/${fil_we}.pb.h"

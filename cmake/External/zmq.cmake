@@ -45,7 +45,7 @@ if (NOT __ZMQ_INCLUDED) # guard against multiple includes
 
     set(ZMQ_FOUND TRUE)
     set(ZMQ_INCLUDE_DIRS ${ZMQ_INSTALL}/include)
-
+	
 	if(MSVC)
 		FILE(GLOB_RECURSE ZMQ_LIBRARIES "${ZMQ_INSTALL}/lib/libzmq-${CMAKE_VS_PLATFORM_TOOLSET}*.lib")
 		#set(ZMQ_LIBRARIES ${ZMQ_INSTALL}/lib/ZMQ.lib ${CMAKE_THREAD_LIBS_INIT})

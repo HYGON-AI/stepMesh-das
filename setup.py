@@ -1,12 +1,19 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 import os
+import runpy
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+# Cover direct setup.py builds as well as the wheel build in build.sh.
+if __name__ == "__main__" and os.environ.get("USE_ROCM") == "1":
+    runpy.run_path(str(ROOT / "tools/hcu_build_log.py"))["enable"]()
 
 import torch
 from setuptools import setup
 from torch.utils import cpp_extension as cpp
-
-
-ROOT = Path(__file__).resolve().parent
 
 
 def make_extension():

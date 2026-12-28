@@ -1,6 +1,9 @@
 /**
  *  Copyright (C) 2025 by StepAI Contributors.
  */
+
+// Modified by Hygon Information Technology Co., Ltd., 2026.
+
 #ifndef PS_TEST_COMMON_H_
 #define PS_TEST_COMMON_H_
 

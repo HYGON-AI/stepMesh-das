@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+// SPDX-License-Identifier: Apache-2.0
+
 // Standalone HIP backend check. Run in separate processes for each event mode.
 #include <c10/hip/HIPException.h>
 #include <hip/hip_runtime.h>

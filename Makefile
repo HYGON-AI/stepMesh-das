@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 ifdef config
 include $(config)
 endif
@@ -27,9 +31,16 @@ CMAKE_CUDA_COMPILER=$(CUDA_HOME)/bin/nvcc
 CUDA_TOOLKIT_ROOT_DIR=$(CUDA_HOME)
 endif
 
+HCU_LOG :=
 ifeq ($(USE_ROCM), 1)
 ROCM_HOME ?= $(or $(ROCM_PATH),/opt/rocm)
 export ROCM_HOME
+DTK_DIR := $(filter dtk dtk-%,$(notdir $(patsubst %/,%,$(ROCM_HOME)) $(realpath $(ROCM_HOME))))
+STEPMESH_HCU ?= $(if $(or $(DTK_DIR),$(wildcard $(ROCM_HOME)/bin/dcc)),1,0)
+ifeq ($(STEPMESH_HCU),1)
+export STEPMESH_HCU USE_ROCM
+HCU_LOG := python3 tools/hcu_build_log.py
+endif
 AF_CMAKE_ARGS = -DSTEPMESH_ROCM=ON
 ifneq ($(strip $(GPU_TARGETS)),)
 AF_CMAKE_ARGS += -DGPU_TARGETS="$(GPU_TARGETS)"
@@ -49,7 +60,15 @@ INCPATH += -I$(CUDA_HOME)/include
 endif
 
 ifeq ($(USE_ROCM), 1)
-LIBS += -lamdhip64 -lhsa-runtime64 -L$(ROCM_HOME)/lib
+STEPMESH_HIP_LIB := -lamdhip64
+ifdef HCU_LOG
+# The shell expands the runtime flag. Make only prints the variable name.
+export STEPMESH_HIP_LIB
+LIBS += $${STEPMESH_HIP_LIB}
+else
+LIBS += $(STEPMESH_HIP_LIB)
+endif
+LIBS += -lhsa-runtime64 -L$(ROCM_HOME)/lib
 CFLAGS += -DDMLC_USE_ROCM
 INCPATH += -I$(ROCM_HOME)/include
 endif
@@ -112,7 +131,12 @@ build/libps.a: $(OBJS)
 build/%.o: src/%.cc ${ZMQ}
 	@mkdir -p $(@D)
 	$(CXX) $(CFLAGS) $(INCPATH) -MM -MT build/$*.o $< >build/$*.d
+ifdef HCU_LOG
+	@echo "  CXX $@"
+	@$(HCU_LOG) $(CXX) $(CFLAGS) $(LIBS) -c $< -o $@
+else
 	$(CXX) $(CFLAGS) $(LIBS) -c $< -o $@
+endif
 
 -include build/*.d
 -include build/*/*.d
@@ -122,6 +146,6 @@ test: $(TEST)
 CMAKE_BUILD_PARALLEL_LEVEL ?= 4
 .PHONY: af
 af:
-	cmake -S . -B cmake_build -DPython_EXECUTABLE=$(shell command -v python3) $(AF_CMAKE_ARGS)
-	cmake --build cmake_build --parallel $(CMAKE_BUILD_PARALLEL_LEVEL)
+	$(HCU_LOG) cmake -S . -B cmake_build -DPython_EXECUTABLE=$(shell command -v python3) $(AF_CMAKE_ARGS)
+	$(HCU_LOG) cmake --build cmake_build --parallel $(CMAKE_BUILD_PARALLEL_LEVEL)
 	@mkdir -p build

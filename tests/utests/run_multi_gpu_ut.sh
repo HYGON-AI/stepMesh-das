@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 export SCHEDULER_BIN=${SCHEDULER_BIN:-./cmake_build/tests/utests/ut_scheduler}
 export SERVER_BIN=${SERVER_BIN:-./cmake_build/tests/utests/ut_server}
 export WORKER_BIN=${WORKER_BIN:-./cmake_build/tests/utests/ut_tensor_worker}

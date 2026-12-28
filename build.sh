@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 # Build the ROCm/DTK backend from any working directory.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -73,13 +76,14 @@ args=(-DSTEPMESH_ROCM=ON "-DPython_EXECUTABLE=$python" -UGPU_TARGETS -UCMAKE_HIP
 if [[ -n $targets ]]; then
     args+=("-DGPU_TARGETS=$targets")
 fi
-cmake -S . -B cmake_build "${args[@]}"
-cmake --build cmake_build --parallel "$jobs"
+log_runner=("$python" tools/hcu_build_log.py)
+"${log_runner[@]}" cmake -S . -B cmake_build "${args[@]}"
+"${log_runner[@]}" cmake --build cmake_build --parallel "$jobs"
 
 case $mode in
     cpp-only) ;;
     wheel)
-        "$python" -m pip wheel --no-deps --no-build-isolation --no-index --no-cache-dir -w dist .
+        "${log_runner[@]}" "$python" -m pip wheel --no-deps --no-build-isolation --no-index --no-cache-dir -w dist .
         ;;
     inplace)
         "$python" setup.py build_ext --inplace --force

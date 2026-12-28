@@ -2,6 +2,9 @@
  *  Copyright (c) 2015 by Contributors
  *  Modifications Copyright (C) by StepAI Contributors. 2025.
  */
+
+// Modified by Hygon Information Technology Co., Ltd., 2026.
+
 #ifndef PS_INTERNAL_MESSAGE_H_
 #define PS_INTERNAL_MESSAGE_H_
 #include <array>

@@ -1,6 +1,11 @@
 /**
  *  Copyright (C) 2025 by StepAI Contributors.
  */
+
+// Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+// SPDX-License-Identifier: Apache-2.0
+// Modified by Hygon Information Technology Co., Ltd., 2026.
+
 #ifndef PS_AF_TENSOR_APP_H_
 #define PS_AF_TENSOR_APP_H_
 
