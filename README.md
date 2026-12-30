@@ -61,6 +61,24 @@ cd stepMesh-das
 
 使用 DTK 时，构建日志会用通用名称显示 HIP 运行库和平台宏，传给编译器和链接器的参数保持原值。若安装目录无法自动识别，可设置 `STEPMESH_HCU=1` 启用该显示方式。
 
+## 运行时环境变量
+
+在支持该选项的 DTK 上，`GPU_STREAMOPS_CP_WAIT` 控制 [FServer 的 `hipStreamWaitValue32`](fserver/csrc/private.hpp) 如何等待 CPU 写入通知标志。
+
+| 取值 | 等待方式 |
+| --- | --- |
+| `1`（默认） | 由命令处理器（CP）等待标志达到目标值。 |
+| `0` | 由 GPU 上的等待 kernel 轮询标志。 |
+
+`import fserver` 会在导入 PyTorch 前设置默认值。FServer 单卡、多卡启动脚本和 `tests/rocm/run_two_node.sh` 也会在启动子进程前设置该值。显式设置的 `0` 或 `1` 会保留。
+
+该变量对整个进程生效。直接导入 `fserver_lib` 会跳过 Python 包的默认设置。如果直接使用扩展，或应用在导入 `fserver` 前已初始化 HIP，请在启动进程时指定取值。
+
+```bash
+GPU_STREAMOPS_CP_WAIT=1 python3 your_script.py
+GPU_STREAMOPS_CP_WAIT=0 ROLE=server bash tests/fserver/run_multi_gpu.sh
+```
+
 ## 验证构建
 
 默认构建完成后，在仓库根目录确认 Python 扩展的加载路径，并在至少一张 HCU 可见的环境中运行后端测试。
